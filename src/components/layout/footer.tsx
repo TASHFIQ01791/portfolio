@@ -4,12 +4,21 @@ import { ArrowUp } from "lucide-react";
 import { useLang } from "@/components/providers";
 import { personal } from "@/data/personal";
 import { useSyncExternalStore } from "react";
+import { useState, useEffect } from "react";
 
 export function Footer() {
   const { t, L, lang } = useLang();
-  const year = new Date()
-    .getFullYear()
-    .toLocaleString(lang === "bn" ? "bn-BD" : "en-US", { useGrouping: false });
+  const [year, setYear] = useState("");
+
+  useEffect(() => {
+    setYear(
+      new Date()
+        .getFullYear()
+        .toLocaleString(lang === "bn" ? "bn-BD" : "en-US", {
+          useGrouping: false,
+        })
+    );
+  }, [lang]);
 
   const links = [
     { href: "#about", label: t.nav.about },
